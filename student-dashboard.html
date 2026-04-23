@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Digital Notice Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="student-dashboard">
+  <div class="dashboard-shell">
+    <aside class="sidebar card">
+      <div class="brand-lockup compact">
+        <div class="brand-mark">DNB</div>
+        <div>
+          <p class="eyebrow">Reader access</p>
+          <h1 class="brand-title">Student Dashboard</h1>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <p class="profile-role">Student</p>
+        <h2 id="welcomeName">Hello</h2>
+        <span>Stay updated with campus notices.</span>
+      </div>
+
+      <nav class="section-nav" id="sectionNav"></nav>
+
+      <button class="secondary-button full-width" id="logoutButton" type="button">Logout</button>
+    </aside>
+
+    <main class="content-area">
+      <section class="content-header card">
+        <div>
+          <p class="section-tag">Overview</p>
+          <h2 id="dashboardTitle">Student Notice Feed</h2>
+          <p id="dashboardSubtitle">Browse the latest updates from every section.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span>Total sections</span>
+            <strong id="sectionCount">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span>Published notices</span>
+            <strong id="noticeCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="notice-panel card">
+        <div class="notice-toolbar">
+          <h3 id="sectionHeading">Office Notices</h3>
+          <span class="toolbar-badge">Read only</span>
+        </div>
+        <div id="noticeList" class="notice-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

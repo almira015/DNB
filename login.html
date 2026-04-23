@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Digital Notice Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="login">
+  <div class="app-shell">
+    <main class="auth-layout">
+      <section class="auth-intro">
+        <p class="section-tag">Secure access</p>
+        <h1>Choose your role and continue to your dashboard.</h1>
+        <p>
+          Students and faculty can browse all published notices. Admins can post and manage notices for their assigned club.
+        </p>
+
+        <div class="info-stack">
+          <div class="info-card">
+            <h3>Student dashboard</h3>
+            <p>Read all notices in a clean, organized view.</p>
+          </div>
+          <div class="info-card">
+            <h3>Admin dashboard</h3>
+            <p>Create, upload, and delete notices for one section.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-card card">
+        <div class="brand-lockup compact">
+          <div class="brand-mark">DNB</div>
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h2 class="brand-title">Login</h2>
+          </div>
+        </div>
+
+        <form id="loginForm" class="form-grid">
+          <label>
+            <span>Role</span>
+            <select id="roleSelect" required>
+              <option value="">Select role</option>
+              <option value="admin">Admin</option>
+              <option value="student">Student</option>
+              <option value="faculty">Faculty</option>
+            </select>
+          </label>
+
+          <label id="clubField" class="hidden">
+            <span>Admin section</span>
+            <select id="clubSelect">
+              <option value="">Select section</option>
+              <option value="office">Office</option>
+              <option value="it">IT Club</option>
+              <option value="cultural">Cultural Club</option>
+              <option value="nss">NSS</option>
+              <option value="yrc">Youth Red Cross</option>
+              <option value="sports">Sports</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Username</span>
+            <input type="text" id="username" placeholder="Enter username" required>
+          </label>
+
+          <label>
+            <span>Password</span>
+            <input type="password" id="password" placeholder="Enter password" required>
+          </label>
+
+          <button type="submit" class="primary-button full-width">Login</button>
+          <p id="errorMessage" class="error-text"></p>
+        </form>
+
+        <div class="credential-panel subtle">
+          <h3>Quick demo access</h3>
+          <p>Student / Faculty: <code>user / 1234</code></p>
+          <p>Example Admin: <code>sportsadmin / sports123</code></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
